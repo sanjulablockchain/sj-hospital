@@ -6,7 +6,9 @@ import { services } from "@/features/services";
 import { featuredCodes, fillTemplate, labCatalogueSummary, labTests } from "@/features/laboratory";
 import { getHomeContent } from "../data/getContent";
 import { heroSlides, HERO_SLIDE_INTERVAL_MS } from "../data/heroSlides";
+import { specialistStrip } from "../data/specialistStrip";
 import { HeroSection } from "./HeroSection";
+import { FindSpecialistSection } from "./FindSpecialistSection";
 import { QuickAccessSection } from "./QuickAccessSection";
 import { WhoWeAreSection } from "./WhoWeAreSection";
 import { FreeOpdSection } from "./FreeOpdSection";
@@ -74,6 +76,15 @@ export async function HomePage({ locale }: { locale: Locale }) {
           controls={content.heroControls}
           locationLabel={content.hero.locationLabel}
           tickerItems={content.statTickerItems}
+        />
+        <FindSpecialistSection
+          content={content.findSpecialist}
+          consultants={specialistStrip.consultants}
+          specialities={specialistStrip.specialities}
+          chips={specialistStrip.chips}
+          phone={specialistStrip.phone}
+          phoneHref={specialistStrip.phoneHref}
+          locale={locale}
         />
         <QuickAccessSection content={content.quickAccess} servicesCount={services.length} locale={locale} />
         <WhoWeAreSection content={content.whoWeAre} servicesCount={services.length} locale={locale} />

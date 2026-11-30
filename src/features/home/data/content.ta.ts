@@ -19,6 +19,14 @@ export const statTickerItems = [
   "அறைகள் 9,500 LKR முதல்",
 ];
 
+// `#find-a-specialist`: only the sentence under the heading and the chip
+// list's assistive label. The eyebrow, heading, chips and both CTAs are
+// register-policy English and absent here.
+export const findSpecialist = {
+  body: "இலவச OPD மருத்துவரிடம் தொடங்குங்கள், அல்லது நாளின் எந்த நேரத்திலும் ஒரு Specialist ஐ Online இல் Book செய்யுங்கள்.",
+  ariaChips: "சிறப்புத் துறை வாரியாக ஒரு Consultant ஐ Book செய்யுங்கள்",
+};
+
 export const quickAccess = {
   channel: {
     body: "ஒரு Consultant ஐயும் நேரத்தையும் Online இல் தேர்ந்தெடுங்கள், அல்லது எங்கள் இலவச OPD க்கு நேரடியாக வாருங்கள்.",
