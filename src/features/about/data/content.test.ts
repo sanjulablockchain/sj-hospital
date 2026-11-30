@@ -101,7 +101,7 @@ test("the mission and vision are the hospital's own wording", () => {
 
 test("the parent group copy keeps the roster figure and the expansion paragraph", () => {
   assert.equal(groupBody.length, 2);
-  assert.match(groupBody[0], /over 50 board-certified\s+pediatricians/);
+  assert.match(groupBody[0], /a team of 95 doctors/);
   assert.match(groupBody[1], /extending their expertise beyond the United States/);
 });
 
@@ -139,9 +139,9 @@ test("the hero standfirst and #story's intro are different sentences", () => {
   assert.ok(!storyIntro.includes(heroStandfirst));
 });
 
-test("no invented figure: the only money and count claims are the refurbishment and the pediatrician roster", () => {
+test("no invented figure: the only money and count claims are the refurbishment and the group's 95 doctors", () => {
   const numbers = allCopyForNumberScan.join(" ").match(/\b\d[\d,.]*\b/g) ?? [];
-  const allowed = new Set(["1", "50", "24", "7"]);
+  const allowed = new Set(["1", "95", "24", "7"]);
   for (const n of numbers) {
     assert.ok(allowed.has(n), `unexpected figure ${n} in about copy`);
   }

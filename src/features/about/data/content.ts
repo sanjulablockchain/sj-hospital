@@ -98,7 +98,7 @@ export const groupHeading = "About Kids & Teens Medical Group";
 // several source lines); here they are the literal & and ' characters and the
 // breaks collapse to single spaces, matching how the browser renders the JSX.
 export const groupBody: string[] = [
-  "Kids & Teens Medical Group, a leading pediatric care provider in Southern California, is dedicated to delivering compassionate and comprehensive healthcare services for children and adolescents. With a team of over 50 board-certified pediatricians, they offer a wide range of services, including primary care, urgent care, telehealth consultations, and after-hours care, ensuring that young patients receive timely and personalized medical attention.",
+  "Kids & Teens Medical Group, a leading pediatric care provider in Southern California, is dedicated to delivering compassionate and comprehensive healthcare services for children and adolescents. With a team of 95 doctors, they offer a wide range of services, including primary care, urgent care, telehealth consultations, and after-hours care, ensuring that young patients receive timely and personalized medical attention.",
   "This strategic expansion reflects Kids & Teens Medical Group's commitment to extending their expertise beyond the United States, bringing their patient-centric approach and high-quality pediatric care to families in Sri Lanka. The revitalized St. Joseph Hospital is set to become a cornerstone of pediatric healthcare in Negombo, offering state-of-the-art medical services and facilities for children and adolescents.",
 ];
 
