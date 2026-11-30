@@ -1,6 +1,6 @@
 /**
  * Copy for the home page bands that have no data file of their own: the hero
- * and its ticker, the quick access mosaic, "who we are" and its stat cards, the
+ * and its ticker, the "find a specialist" strip, the quick access mosaic, "who we are" and its stat cards, the
  * free OPD band, the specialties carousel, the patient care tiles, the
  * pharmacy band, the standards band and the closing "come see us" band. The
  * reviews, international care, network, FAQ, media and careers bands read
@@ -58,6 +58,30 @@ export const statTickerItems = [
   "Reports same day, checked twice",
   "Rooms from 9,500 LKR",
 ];
+
+/**
+ * `#find-a-specialist`: the strip directly under the hero. It carries NO
+ * figure: `{consultants}` and `{specialities}` are counted by
+ * `specialistStrip.ts` from the e-channeling directory, and `{phone}` is the
+ * channelling desk from `contact`'s constants, both filled by HomePage. The
+ * eight chips are facts too (each pinned to a directory speciality), so they
+ * live in `specialistStrip.ts`, not here, where the overlay walker would
+ * demand eight placeholder entries per language.
+ *
+ * The directory filters by speciality in component state only (no query
+ * parameter or hash), so every chip links to the e-channeling page itself.
+ * No price or saving is claimed here, at the owner's instruction.
+ */
+export const findSpecialist = {
+  eyebrow: "Specialist channelling",
+  headingTemplate: "{consultants} consultants. {specialities} specialities. 7 days a week.",
+  body: "Start with a free OPD doctor, or book a specialist online, any time of day.",
+  ariaChips: "Book a consultant by speciality",
+  chipsHref: "/e-channeling",
+  ctaPrimary: "Book a consultant online",
+  hrefPrimary: "/e-channeling",
+  ctaSecondaryTemplate: "Call the channelling desk {phone}",
+};
 
 /**
  * `#book`: the mosaic under the hero. `cta` leaves are link labels (English by

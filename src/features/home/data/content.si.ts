@@ -34,6 +34,14 @@ export const statTickerItems = [
   "කාමර 9,500 LKR සිට",
 ];
 
+// `#find-a-specialist`: only the sentence under the heading and the chip
+// list's assistive label. The eyebrow, heading, chips and both CTAs are
+// register-policy English and absent here.
+export const findSpecialist = {
+  body: "නොමිලේ OPD වෛද්‍යවරයෙක්ගෙන් පටන් ගන්න, නැත්නම් දවසේ ඕනෑම වෙලාවක Specialist කෙනෙක් Online Book කරන්න.",
+  ariaChips: "විශේෂඥතාව අනුව Consultant කෙනෙක් Book කරන්න",
+};
+
 export const quickAccess = {
   channel: {
     body: "Consultant කෙනෙක් සහ වෙලාවක් Online තෝරන්න, නැත්නම් අපේ නොමිලේ OPD එකට කෙලින්ම එන්න.",
