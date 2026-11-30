@@ -456,13 +456,13 @@ export const standards = {
       title: "Reports read twice",
       desc: "Every result is read by two doctors before it reaches you, the same day.",
     },
-    // The group's size is the fact `about/data/content.ts` states in
-    // `groupBody` ("over 50 board-certified pediatricians"); governance,
+    // The group's size is the owner's figure (2026-11-30): 95 doctors in
+    // Los Angeles. Governance,
     // protocols and training are what `network.ts` credits the group with.
     {
       icon: "globe",
       title: "Governed from Los Angeles",
-      desc: "Protocols, physician training and clinical oversight come from Kids & Teens Medical Group, over 50 board certified pediatricians in Los Angeles.",
+      desc: "Protocols, physician training and clinical oversight come from Kids & Teens Medical Group, 95 doctors in Los Angeles.",
     },
   ] satisfies { icon: HomeIconKey; title: string; desc: string }[],
   /** The motto set as a brand mark, English in every locale (see ThemedFooter's note). */
