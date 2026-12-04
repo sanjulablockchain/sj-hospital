@@ -63,7 +63,14 @@ export function HeroSlideshow({
         if (event.key === "ArrowLeft") prev();
       }}
     >
-      <div className="relative mx-auto aspect-[16/9] w-full max-w-[1920px] overflow-hidden bg-[var(--home-surface-2)]">
+      {/* The stage is 16:9 of the page width, but never taller than the first
+          screen leaves room for (100svh less the utility bar and header,
+          about 122px, and the control strip below, 52px), so the whole banner
+          and its controls are visible on arrival. When that height cap makes
+          the banner narrower than the page, a blurred copy of the same banner
+          fills the sides; it requests the same file at the same `sizes`, so
+          the browser fetches it once. */}
+      <div className="relative h-[min(56.25vw,calc(100svh-174px),1080px)] min-h-[200px] w-full overflow-hidden bg-[var(--home-surface-2)]">
         {slides.map((s, index) =>
           mounted.includes(index) ? (
             <a
@@ -76,13 +83,24 @@ export function HeroSlideshow({
             >
               <Image
                 src={s.banner}
-                alt={s.alt}
+                alt=""
+                aria-hidden
                 fill
-                preload={index === 0}
                 loading={index === 0 ? undefined : "lazy"}
                 sizes="(min-width: 1920px) 1920px, 100vw"
-                className="object-cover"
+                className="scale-110 object-cover blur-2xl"
               />
+              <span className="relative mx-auto block aspect-[16/9] h-full max-w-full">
+                <Image
+                  src={s.banner}
+                  alt={s.alt}
+                  fill
+                  preload={index === 0}
+                  loading={index === 0 ? undefined : "lazy"}
+                  sizes="(min-width: 1920px) 1920px, 100vw"
+                  className="object-contain"
+                />
+              </span>
             </a>
           ) : null
         )}
