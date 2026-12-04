@@ -63,47 +63,46 @@ export function HeroSlideshow({
         if (event.key === "ArrowLeft") prev();
       }}
     >
-      {/* The stage is 16:9 of the page width, but never taller than the first
-          screen leaves room for (100svh less the utility bar and header,
-          about 122px, and the control strip below, 52px), so the whole banner
-          and its controls are visible on arrival. When that height cap makes
-          the banner narrower than the page, a blurred copy of the same banner
-          fills the sides; it requests the same file at the same `sizes`, so
-          the browser fetches it once. */}
-      <div className="relative h-[min(56.25vw,calc(100svh-174px),1080px)] min-h-[200px] w-full overflow-hidden bg-[var(--home-surface-2)]">
-        {slides.map((s, index) =>
-          mounted.includes(index) ? (
-            <a
-              key={s.id}
-              href={s.href}
-              inert={index !== active}
-              className={`absolute inset-0 transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
-                index === active ? "z-[1] opacity-100" : "opacity-0"
-              }`}
-            >
-              <Image
-                src={s.banner}
-                alt=""
-                aria-hidden
-                fill
-                loading={index === 0 ? undefined : "lazy"}
-                sizes="(min-width: 1920px) 1920px, 100vw"
-                className="scale-110 object-cover blur-2xl"
-              />
-              <span className="relative mx-auto block aspect-[16/9] h-full max-w-full">
-                <Image
-                  src={s.banner}
-                  alt={s.alt}
-                  fill
-                  preload={index === 0}
-                  loading={index === 0 ? undefined : "lazy"}
-                  sizes="(min-width: 1920px) 1920px, 100vw"
-                  className="object-contain"
-                />
-              </span>
-            </a>
-          ) : null
-        )}
+      {/* Full width, and cropped to fit the first screen. The banner is
+          16:9 of the page width (56.25cqw), but the stage is only as tall as
+          the screen leaves under the utility bar and header (about 122px) and
+          above the control strip and ticker (100px). The crop comes off the
+          top first, up to the logo strip above every heading (200 of the
+          artwork's 1080 rows, 10.4167cqw), then off the bottom, up to the
+          Blue Sapphire / Kids & Teens badge strip (148 rows), which the
+          utility bar already states. The badge is never shown in part: once
+          the screen is too short for all of it (835 rows from the crop line,
+          43.49cqw), the clamp() term below, a step function, drops the stage
+          straight to the badge-free height. It never cuts deeper (38.125cqw
+          is the remaining 732 rows): on a screen too short even for that,
+          the ticker falls below the fold rather than a heading being cut. */}
+      <div className="@container w-full">
+        <div className="relative h-[var(--stage)] w-full overflow-hidden bg-[var(--home-surface-2)] [--stage:max(38.125cqw,calc(min(100svh_-_222px,56.25cqw)_-_clamp(0px,(43.49cqw_-_(100svh_-_222px))_*_1000,100cqw)))]">
+          {slides.map((s, index) =>
+            mounted.includes(index) ? (
+              <a
+                key={s.id}
+                href={s.href}
+                inert={index !== active}
+                className={`absolute inset-0 transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
+                  index === active ? "z-[1] opacity-100" : "opacity-0"
+                }`}
+              >
+                <span className="absolute inset-x-0 top-[calc(-1*min(56.25cqw-var(--stage),10.4167cqw))] block h-[56.25cqw]">
+                  <Image
+                    src={s.banner}
+                    alt={s.alt}
+                    fill
+                    preload={index === 0}
+                    loading={index === 0 ? undefined : "lazy"}
+                    sizes="(min-width: 1920px) 1920px, 100vw"
+                    className="object-cover"
+                  />
+                </span>
+              </a>
+            ) : null
+          )}
+        </div>
       </div>
 
       {/* Silent while the slides rotate on their own (a reader elsewhere on
@@ -113,7 +112,31 @@ export function HeroSlideshow({
         {slide.label}
       </p>
 
-      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 py-1 sm:px-8 lg:px-11">
+      {/* Arrows and counter lead on the left, then the dots: the strip sits
+          at the foot of the first screen, where the fixed WhatsApp and call
+          buttons cover the right hand corner. */}
+      <div className="mx-auto flex w-full max-w-[1440px] items-center gap-4 px-5 py-1 sm:px-8 lg:px-11">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label={copy.ariaPrev}
+            className="grid h-11 w-11 place-items-center border border-white/30 text-white transition-colors hover:bg-white/10"
+          >
+            <span aria-hidden>&larr;</span>
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            aria-label={copy.ariaNext}
+            className="grid h-11 w-11 place-items-center border border-white/30 text-white transition-colors hover:bg-white/10"
+          >
+            <span aria-hidden>&rarr;</span>
+          </button>
+          <span className="text-[12px] tracking-[0.18em] text-white/60 tabular-nums">
+            {String(active + 1).padStart(2, "0")} / {total}
+          </span>
+        </div>
         <div role="tablist" aria-label={copy.ariaShow.replace(/\{.*$/, "").trim()} className="hidden flex-wrap sm:flex">
           {slides.map((s, index) => (
             <button
@@ -133,27 +156,6 @@ export function HeroSlideshow({
               />
             </button>
           ))}
-        </div>
-        <div className="ml-auto flex items-center gap-3">
-          <span className="text-[12px] tracking-[0.18em] text-white/60 tabular-nums">
-            {String(active + 1).padStart(2, "0")} / {total}
-          </span>
-          <button
-            type="button"
-            onClick={prev}
-            aria-label={copy.ariaPrev}
-            className="grid h-11 w-11 place-items-center border border-white/30 text-white transition-colors hover:bg-white/10"
-          >
-            <span aria-hidden>&larr;</span>
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label={copy.ariaNext}
-            className="grid h-11 w-11 place-items-center border border-white/30 text-white transition-colors hover:bg-white/10"
-          >
-            <span aria-hidden>&rarr;</span>
-          </button>
         </div>
       </div>
     </div>
