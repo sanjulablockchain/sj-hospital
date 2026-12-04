@@ -15,6 +15,10 @@
  *
  * Banner copy is English in every locale (the hero register rule), so this
  * module has no `.si.ts` / `.ta.ts` overlay.
+ *
+ * The hero these banners replaced (nine photo slides with live headings,
+ * buttons and the Ken Burns zoom) is kept under the git tag
+ * `hero-photo-slideshow`; its photographs are still in public/images/home.
  */
 export type HeroSlideContent = {
   id: string;
