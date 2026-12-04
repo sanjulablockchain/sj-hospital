@@ -36,22 +36,32 @@ function sectionExists(feature: string, fragment: string): boolean {
   return ["components", "data"].some((sub) => walk(join(REPO, "src", "features", feature, sub)));
 }
 
-test("nine slides in the owner's order, each with a distinct id and a photo on disk", () => {
+test("nine slides in the owner's order, each with a distinct id and its own banner on disk", () => {
   assert.deepEqual(
     heroSlides.map((s) => s.id),
     ["free-opd", "medicine-delivery", "patient-transport", "digital-xray", "laboratory", "channeling", "insurance", "cashless", "ratnapura"]
   );
-  assert.equal(new Set(heroSlides.map((s) => s.photo)).size, 9);
+  assert.equal(new Set(heroSlides.map((s) => s.banner)).size, 9);
   for (const s of heroSlides) {
-    assert.ok(existsSync(join(REPO, "public", s.photo)), `${s.id}: ${s.photo} is not in public/`);
-    assert.ok(s.photoAlt.length > 10, `${s.id} has no alt text`);
+    assert.ok(existsSync(join(REPO, "public", s.banner)), `${s.id}: ${s.banner} is not in public/`);
+    assert.match(s.banner, /^\/images\/home\/banners\/banner-[a-z-]+-\d{4}-\d{2}\.webp$/, `${s.id}: banner name`);
+    assert.ok(s.label.length > 2, `${s.id} has no label`);
   }
   assert.equal(HERO_SLIDE_INTERVAL_MS, 3000);
 });
 
+// The banner's words exist only in the picture, so the alt text has to carry
+// them: at least a sentence, and never a dash as punctuation.
+test("every banner's alt text repeats what the banner says", () => {
+  for (const s of heroSlides) {
+    assert.ok(s.alt.length > 60, `${s.id}: alt text is too short to carry the banner's words`);
+    assert.ok(!/[–—]| - /.test(s.alt), `${s.id}: alt text uses a dash`);
+  }
+});
+
 // The one off-site link is Blue Sapphire Hospital's own site, on the owner's
 // request (2026-11-20).
-test("every slide link is a call or a page on this site, and every fragment names a real section", () => {
+test("every slide links to a page on this site (or Blue Sapphire's own), and every fragment names a real section", () => {
   assert.equal(BLUE_SAPPHIRE_SITE_URL, RATNAPURA_SITE_URL);
   const routes = new Set([...staticRoutes(join(REPO, "src", "app", "[locale]")), "/", ...serviceSlugs.map((slug) => `/services/${slug}`)]);
   // Route → the feature folder whose components render that page's sections.
@@ -62,42 +72,13 @@ test("every slide link is a call or a page on this site, and every fragment name
     "/locations": "locations",
   };
   for (const s of heroSlides) {
-    for (const cta of [s.ctaPrimary, s.ctaSecondary]) {
-      if (!cta) continue;
-      if (cta.href.startsWith("tel:")) continue;
-      if (cta.href === BLUE_SAPPHIRE_SITE_URL) continue;
-      const [path, fragment] = cta.href.split("#");
-      assert.ok(routes.has(path), `${s.id}: ${cta.href} is not a route`);
-      if (fragment) {
-        const feature = featureOf[path];
-        assert.ok(feature, `${s.id}: add ${path} to featureOf to check #${fragment}`);
-        assert.ok(sectionExists(feature, fragment), `${s.id}: no section id="${fragment}" under features/${feature}`);
-      }
+    if (s.href === BLUE_SAPPHIRE_SITE_URL) continue;
+    const [path, fragment] = s.href.split("#");
+    assert.ok(routes.has(path), `${s.id}: ${s.href} is not a route`);
+    if (fragment) {
+      const feature = featureOf[path];
+      assert.ok(feature, `${s.id}: add ${path} to featureOf to check #${fragment}`);
+      assert.ok(sectionExists(feature, fragment), `${s.id}: no section id="${fragment}" under features/${feature}`);
     }
-  }
-});
-
-test("no slide types a figure that has a home elsewhere", () => {
-  for (const s of heroSlides) {
-    const copy = `${s.kicker} ${s.heading.lead} ${s.heading.accent} ${s.body}`;
-    assert.ok(!/\d+\s*%/.test(copy), `${s.id} quotes a percentage`);
-    assert.ok(!/\b\d{1,3},\d{3}\b/.test(copy), `${s.id} quotes a price`);
-  }
-  const laboratory = heroSlides.find((s) => s.id === "laboratory");
-  assert.ok(laboratory);
-  assert.match(laboratory.body, /\{count\}/);
-  assert.match(laboratory.body, /\{fromPrice\}/);
-});
-
-test("every slide carries a focal point class for object-cover cropping", () => {
-  for (const s of heroSlides) assert.match(s.positionClass, /object-\[/, `${s.id} needs an object-position`);
-});
-
-test("the two call buttons print the switchboard number from its one home", () => {
-  const callers = heroSlides.flatMap((s) => [s.ctaPrimary, s.ctaSecondary]).filter((c) => c?.href.startsWith("tel:"));
-  assert.equal(callers.length, 2);
-  for (const c of callers) {
-    assert.equal(c?.href, "tel:+94117848484");
-    assert.equal(c?.label, "Call 0117 84 84 84");
   }
 });

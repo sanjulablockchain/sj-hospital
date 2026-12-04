@@ -13,6 +13,7 @@ photography or a render supplied by the client.
 | `public/images/network/logos/human-compass.png` | [Human Compass MSO](https://humancompassmso.com) | N/A (company logo, not a photograph) | Official mark, taken from the company's own site. Group company logo, shown as published. |
 | `public/images/network/logos/serendib-healthways.png` | User's local brand folder (`C:\Users\User\Pictures\Logo\serendib-logo.png`) | N/A (company logo, not a photograph) | Official mark, supplied from the hospital's own logo library. Group company logo, shown as published. |
 | `public/images/locations/ratnapura-building-front.webp` | [Blue Sapphire Hospital](https://bluesapphirehospitals.lk) (`/images/pages/ratnapura-building-front.webp`) | Blue Sapphire Hospital's own photography | Sister hospital's own photograph of its building, taken from its site on 2026-11-20. The site's entrance photo was not used: it still shows the building's earlier "Arya Hospital" sign. |
+| `public/images/home/banners/banner-*-2026-12.webp` (nine files) | Novagraphy, the hospital's design agency; supplied by the owner on 2026-11-25 (digital X-ray, pharmacy and delivery, specialist channeling) and 2026-12-04 (the other six) | Agency artwork; the photographs inside it appear to be AI generated or stock, not the hospital's own | Commissioned home page banners, used as delivered, resized to 1920x1080 WebP. Not yet given the owner's written approval of the agency's corrections (see the report on `worktree-hero-banners`). |
 
 ## Adding to this list
 

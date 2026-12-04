@@ -32,17 +32,6 @@ import type { HomeIconKey, StatTone } from "../types.ts";
  */
 export const __review = { status: "draft", reviewer: null, date: null } as const;
 
-/**
- * `hero.locationLabel` is the vertical rail beside the slides, the one field
- * the old motto hero keeps. The slides themselves are in `heroSlides.ts`:
- * hero copy is English in every locale, so they live outside this overlaid
- * module (whose walker would otherwise demand eight placeholder entries per
- * language).
- */
-export const hero = {
-  locationLabel: "Negombo, Sri Lanka",
-};
-
 /** Assistive labels on the slideshow controls. `{n}`, `{total}` and `{kicker}` are filled per dot. */
 export const heroControls = {
   ariaShow: "Slide {n} of {total}: {kicker}",

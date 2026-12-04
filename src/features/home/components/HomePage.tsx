@@ -5,7 +5,7 @@ import { localeHref } from "@/lib/i18n/paths";
 import { services } from "@/features/services";
 import { featuredCodes, fillTemplate, labCatalogueSummary, labTests } from "@/features/laboratory";
 import { getHomeContent } from "../data/getContent";
-import { heroSlides, HERO_SLIDE_INTERVAL_MS } from "../data/heroSlides";
+import { heroSlides, HERO_HEADING, HERO_SLIDE_INTERVAL_MS } from "../data/heroSlides";
 import { specialistStrip } from "../data/specialistStrip";
 import { HeroSection } from "./HeroSection";
 import { FindSpecialistSection } from "./FindSpecialistSection";
@@ -45,18 +45,10 @@ export async function HomePage({ locale }: { locale: Locale }) {
   const home = await getHomeContent(locale);
   const { content } = home;
 
-  // The hero slides leave here ready to render: the laboratory slide's
-  // `{count}` / `{fromPrice}` filled from the catalogue summary and every
-  // route passed through `localeHref` (`tel:` is left alone), so the client
-  // leaf never touches a data file or the locale.
-  const slides = heroSlides.map((slide) => ({
-    ...slide,
-    body: fillTemplate(slide.body, labCatalogueSummary),
-    ctaPrimary: { ...slide.ctaPrimary, href: localeHref(slide.ctaPrimary.href, locale) },
-    ctaSecondary: slide.ctaSecondary
-      ? { ...slide.ctaSecondary, href: localeHref(slide.ctaSecondary.href, locale) }
-      : undefined,
-  }));
+  // The hero slides leave here ready to render, every link passed through
+  // `localeHref` (the off-site Blue Sapphire link is left alone), so the
+  // client leaf never touches a data file or the locale.
+  const slides = heroSlides.map((slide) => ({ ...slide, href: localeHref(slide.href, locale) }));
 
   // The laboratory band's figures come from the catalogue, never the copy:
   // the body's `{count}` / `{fromPrice}` are filled here, and each tile is
@@ -71,10 +63,10 @@ export async function HomePage({ locale }: { locale: Locale }) {
     <ThemedShell palette="brand" header="solid" utilityBar>
       <main>
         <HeroSection
+          heading={HERO_HEADING}
           slides={slides}
           intervalMs={HERO_SLIDE_INTERVAL_MS}
           controls={content.heroControls}
-          locationLabel={content.hero.locationLabel}
           tickerItems={content.statTickerItems}
         />
         <FindSpecialistSection
